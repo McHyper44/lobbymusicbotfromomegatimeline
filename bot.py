@@ -41,7 +41,7 @@ def play_next(guild_id, voice_client):
     print(f"Playing: {next_song} | Mode: {voice_client.mode}", flush=True)
 
     raw_source = discord.FFmpegPCMAudio(next_song, options="-vn")
-    source = discord.PCMVolumeTransformer(raw_source, volume=1.0)
+    source = discord.PCMVolumeTransformer(raw_source, volume=0.3)
 
     voice_client.play(
         source,
