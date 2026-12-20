@@ -37,7 +37,12 @@ def play_next(guild_id, voice_client):
         queues[guild_id] = shuffled
 
     next_song = queues[guild_id].pop(0)
-    source = discord.FFmpegPCMAudio(next_song)
+    raw_source = discord.FFmpegPCMAudio(
+        next_song,
+        options="-vn -ar 48000 -ac 2"
+    )
+    source = discord.PCMVolumeTransformer(raw_source, volume=1.0)
+
 
     # Automatically trigger the next song when this one finishes
     voice_client.play(
