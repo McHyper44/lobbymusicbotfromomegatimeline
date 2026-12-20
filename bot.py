@@ -9,7 +9,7 @@ intents.members = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 
-# Add your 5 MP3 filenames here
+# Add your MP3 filenames here
 SONGS = [
     "song1.mp3",
     "song2.mp3",
@@ -30,19 +30,17 @@ def play_next(guild_id, voice_client):
         queues.pop(guild_id, None)
         return
 
-    # Refill and reshuffle after all 5 songs finish
+    # Refill and reshuffle after all songs finish
     if not queues.get(guild_id):
         shuffled = SONGS.copy()
         random.shuffle(shuffled)
         queues[guild_id] = shuffled
 
     next_song = queues[guild_id].pop(0)
-    raw_source = discord.FFmpegPCMAudio(
-        next_song,
-        options="-vn -ar 48000 -ac 2"
-    )
-    source = discord.PCMVolumeTransformer(raw_source, volume=1.0)
+    print(f"Playing: {next_song}")
 
+    raw_source = discord.FFmpegPCMAudio(next_song, options="-vn")
+    source = discord.PCMVolumeTransformer(raw_source, volume=1.0)
 
     # Automatically trigger the next song when this one finishes
     voice_client.play(
