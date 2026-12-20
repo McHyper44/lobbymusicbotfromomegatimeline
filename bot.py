@@ -23,7 +23,6 @@ SONGS = [
 # Stores the active shuffled queue per server
 queues = {}
 
-
 def play_next(guild_id, voice_client):
     # Stop if the bot is no longer connected
     if not voice_client or not voice_client.is_connected():
@@ -37,22 +36,24 @@ def play_next(guild_id, voice_client):
         queues[guild_id] = shuffled
 
     next_song = queues[guild_id].pop(0)
-    print(f"Playing: {next_song}")
+    print(f"Playing test beep (instead of {next_song})", flush=True)
 
-    raw_source = discord.FFmpegPCMAudio(next_song, options="-vn")
-    source = discord.PCMVolumeTransformer(raw_source, volume=1.0)
+    # TEMPORARY TEST: Plays a 5-second 440Hz beep to verify audio output
+    raw_source = discord.FFmpegPCMAudio(
+        "sine=frequency=440:duration=5",
+        before_options="-f lavfi"
+    )
+    source = discord.PCMVolumeTransformer(raw_source, volume=0.5)
 
     # Automatically trigger the next song when this one finishes
     voice_client.play(
         source,
-        after=lambda err: play_next(guild_id, voice_client) if not err else print(f"Player error: {err}")
+        after=lambda err: play_next(guild_id, voice_client) if not err else print(f"Player error: {err}", flush=True)
     )
-
 
 @bot.event
 async def on_ready():
-    print(f"Logged in as {bot.user}")
-
+    print(f"Logged in as {bot.user}", flush=True)
 
 @bot.event
 async def on_voice_state_update(member, before, after):
@@ -94,7 +95,6 @@ async def on_voice_state_update(member, before, after):
                 queues.pop(guild_id, None)
                 voice_client.stop()
                 await voice_client.disconnect()
-
 
 TOKEN = os.getenv("DISCORD_TOKEN") or "YOUR_ACTUAL_TOKEN"
 bot.run(TOKEN)
