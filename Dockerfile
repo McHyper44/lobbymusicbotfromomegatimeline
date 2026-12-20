@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y ffmpeg libffi-dev libnacl-dev && rm -rf
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -U "discord.py[voice]>=2.5.0" PyNaCl davey
+RUN pip install --no-cache-dir -U "discord.py[voice]>=2.5.0" PyNaCl "davey>=0.1.0,<0.2.0"
 
 COPY . .
 
